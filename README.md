@@ -1,6 +1,63 @@
-## Bondfauna
+# Bondfauna
 
- _name is derived from the name of the popular chess engine stockfish_
+Jordle is a six-guess word game for words four to nine letters long.
+The repository name comes from the chess engine Stockfish.
+
+## Run locally
+
+The entire site is in `public/`. There is no dependency install, build step,
+server code, or runtime configuration. Serve it over HTTP so the browser can
+load the JavaScript modules and dictionaries:
+
+```sh
+python3 -m http.server --bind 127.0.0.1 -d public
+```
+
+Open [localhost:8000](http://127.0.0.1:8000). Use the on-screen or physical
+keyboard. Click the warning icon to accept an unrecognized guess on this
+device. Click the win or loss message to copy the result without the words.
+
+The browser saves the theme, word length, unfinished game, and extra allowed
+guesses in local storage. If storage is unavailable, the game still works
+until the tab closes or reloads. Changing the length or resetting starts a
+new game. Once a length has loaded, guesses and resets need no network.
+
+## Tests
+
+Run `node --test` with Node.js 22 or newer. The tests check scoring, repeated
+letters, keyboard colors, saved games, dictionary loading, and that every
+answer can be played. Editors can type-check the JavaScript using `jsconfig.json`.
+
+## Dictionaries
+
+For each length `N`, `public/words/allowed/N.json` contains valid guesses and
+`public/words/answers/N.json` contains the subset eligible as answers. Edit
+those files directly and run the tests. Use unique lowercase ASCII words.
+Adding a word in the browser never makes it an answer.
+
+The optional `python3 data/create_json_lists.py` script regenerates **all**
+lists from the original frequency data. It overwrites manual edits and
+randomly samples new answers. Neither `data/` nor the `roget` submodule is
+needed to run, test, or deploy the site.
+
+## Deployment
+
+Publish **only `public/`**, not the repository root. For Cloudflare Workers
+Static Assets, use the [Cloudflare CLI](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory)
+from the repository root:
+
+```sh
+cf deploy ./public --dry-run
+```
+
+After reviewing the target account and the preview, `cf deploy ./public`
+publishes the assets-only Worker named `bondfauna`. The same directory works
+on Cloudflare Pages or any static file host. No secrets or bindings are needed.
+
+Before retiring the old Firestore project, compare the IDs and `answer` flags
+in `wordbank/{length}/words` with the checked-in lists. Review any extra
+words before publishing them. Do not copy the `updates` records: they contain
+location data. The static site does not read or write Firestore.
 
 ## License (copied from roget)
 
@@ -18,5 +75,3 @@ at your option.
 Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in the work by you, as defined in the Apache-2.0 license, shall be
 dual licensed as above, without any additional terms or conditions.
-
-<!-- [1grams]: https://storage.googleapis.com/books/ngrams/books/20200217/eng/eng-1-ngrams_exports.html -->

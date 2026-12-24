@@ -1,22 +1,22 @@
 .DS_Store
 node_modules
-/build
-/.svelte-kit
-/package
+/.cloudflare/
 .env
 .env.*
 !.env.example
+firestore.json
+
+# Leftovers from the previous SvelteKit and Vercel setup
+/build
+/package
+/dist
+/.svelte-kit
+/.vercel
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+yarn-error.log
+
+# Raw dictionary sources and intermediate files (never served)
 target
-dist
-yarn-error.log
-yarn-error.log
 *_letter_answers*.txt
-data/ngrams
-data/possible_answers.txt
-.vercel
-firestore.json
-data/chunks
-data/wordbank
-data
+/data/

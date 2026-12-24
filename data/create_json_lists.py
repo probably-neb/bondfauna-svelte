@@ -5,10 +5,12 @@ import random
 
 wordlens = [4, 5, 6, 7, 8, 9]
 
-wordbanks = { len : f"wordbank/{len}_letter_words.txt" for len in wordlens }
+DATA_DIR = Path(__file__).resolve().parent
+wordbanks = { length: DATA_DIR / f"wordbank/{length}_letter_words.txt" for length in wordlens }
 
-ANSWERS_DIR = Path("answers")
-ALLOWED_DIR = Path("allowed")
+WORDS_DIR = DATA_DIR.parent / "public" / "words"
+ANSWERS_DIR = WORDS_DIR / "answers"
+ALLOWED_DIR = WORDS_DIR / "allowed"
 
 DEFAULT_NUM_ANSWERS=1500
 DEFAULT_NUM_ALLOWED=3000
@@ -44,7 +46,8 @@ def get_answers(allowed, num):
     
 def write_json(dir: Path, len: int, data: [str]):
     with open(dir / f"{len}.json", "w") as f:
-        json.dump(data, f, indent=4)
+        json.dump(data, f, indent="\t")
+        f.write("\n")
 
 if __name__ == "__main__":
     args = parser.parse_args()
