@@ -47,17 +47,15 @@ from `data/`. Build the `corpus` tool separately from
 
 ## Deployment
 
-Publish **only `public/`**, not the repository root. For Cloudflare Workers
-Static Assets, use the [Cloudflare CLI](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory)
-from the repository root:
+The [deploy workflow](.github/workflows/deploy.yml) publishes **only `public/`**
+to the `bondfauna` Cloudflare Pages project on pushes to `main`. You can
+also run it manually from GitHub Actions. `mise run deploy` uses Node 22 and
+Wrangler 4; no build is required.
 
-```sh
-cf deploy ./public --dry-run
-```
-
-After reviewing the target account and the preview, `cf deploy ./public`
-publishes the assets-only Worker named `bondfauna`. The same directory works
-on Cloudflare Pages or any static file host. No secrets or bindings are needed.
+Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the repository's
+Actions secrets. Scope the token to **Cloudflare Pages: Edit** on the account
+that owns `bondfauna`. These credentials are only for deployment, never
+for running the game.
 
 Before retiring the old Firestore project, compare the IDs and `answer` flags
 in `wordbank/{length}/words` with the checked-in lists. Review any extra

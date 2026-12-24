@@ -1,0 +1,6 @@
+[tools]
+node = "22"
+"npm:wrangler" = "4"
+
+[tasks.deploy]
+run = "wrangler pages deploy public --project-name bondfauna"
