@@ -17,6 +17,7 @@ vite.config.ts.timestamp-*
 yarn-error.log
 
 # Raw dictionary sources and intermediate files (never served)
+/roget/
 target
 *_letter_answers*.txt
 /data/

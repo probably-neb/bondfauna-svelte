@@ -36,9 +36,14 @@ those files directly and run the tests. Use unique lowercase ASCII words.
 Adding a word in the browser never makes it an answer.
 
 The optional `python3 data/create_json_lists.py` script regenerates **all**
-lists from the original frequency data. It overwrites manual edits and
-randomly samples new answers. Neither `data/` nor the `roget` submodule is
-needed to run, test, or deploy the site.
+lists from the checked-in frequency data. It overwrites manual edits and
+randomly samples new answers. The site doesn't need `data/` to run, test, or
+deploy.
+
+Only to rebuild the frequency data itself, put the compressed n-grams in
+`data/ngrams/` and run `CORPUS_BIN=/path/to/corpus ./generate_wordbank.sh`
+from `data/`. Build the `corpus` tool separately from
+[roget-web-lib](https://github.com/probably-neb/roget-web-lib/tree/4361fa363dceac4344391d23aa4938dc099170bd/corpus).
 
 ## Deployment
 

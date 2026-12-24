@@ -1,3 +1,0 @@
-[submodule "roget-web-lib"]
-	path = roget
-	url = git@github.com:probably-neb/roget-web-lib.git
